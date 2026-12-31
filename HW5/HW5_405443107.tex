@@ -1,0 +1,216 @@
+% !TeX root = HW5_405443107.tex
+% !TeX program = xelatex
+% RTL Persian adaptation of Modern Minimalist Homework Cover & Solutions
+% Original: https://letx.app/templates/assignments/modern-minimalist-homework-solutions/
+\documentclass[11pt,a4paper]{article}
+
+% --- Core Packages ---
+\usepackage{listings}
+
+% --- Page Geometry ---
+\usepackage[margin=0.75in, top=0.85in, bottom=0.85in, headheight=28pt]{geometry}
+
+% --- Colors ---
+\usepackage[table]{xcolor}
+\definecolor{navyprimary}{RGB}{15, 23, 42}       % Deep Charcoal Navy (#0F172A)
+\definecolor{navysub}{RGB}{30, 41, 59}          % Slate Navy (#1E293B)
+\definecolor{tealaccent}{RGB}{14, 116, 144}     % Deep Teal (#0E7490)
+\definecolor{cyanlight}{RGB}{224, 242, 254}     % Soft Cyan Tint (#E0F2FE)
+\definecolor{bgsoft}{RGB}{248, 250, 252}        % Light Off-White (#F8FAFC)
+\definecolor{cardbg}{RGB}{241, 245, 249}        % Light Slate Card (#F1F5F9)
+\definecolor{slateborder}{RGB}{203, 213, 225}    % Border Gray (#CBD5E1)
+\definecolor{textmuted}{RGB}{100, 116, 139}     % Muted Text (#64748B)
+\definecolor{successgreen}{RGB}{22, 101, 52}    % Success Dark Green (#166534)
+
+% --- Mathematics ---
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% --- Graphics & Diagramming ---
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, shapes.geometric, backgrounds, patterns, arrows.meta}
+
+% --- Custom Boxes ---
+\usepackage[most]{tcolorbox}
+
+% --- Tables & Lists ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+% --- Header / Footer ---
+\usepackage{lastpage}
+\usepackage{needspace}
+
+% --- Icons & Links ---
+\usepackage{fontawesome5}
+\usepackage[hidelinks, unicode]{hyperref}
+
+% XePersian MUST be the last package. Compile with XeLaTeX.
+\usepackage{xepersian}
+% Place the four original XB Niloofar TTF files beside this document,
+% or install the XB Niloofar font family locally.
+\settextfont[Path=./fonts/,BoldFont={XB NiloofarBd.ttf},ItalicFont={XB NiloofarIt.ttf},BoldItalicFont={XB NiloofarBdIt.ttf}]{XB Niloofar.ttf}
+\setpersiansansfont[Path=./fonts/,BoldFont={XB NiloofarBd.ttf},ItalicFont={XB NiloofarIt.ttf},BoldItalicFont={XB NiloofarBdIt.ttf}]{XB Niloofar.ttf}
+\setlatintextfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setlatinsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setlatinmonofont{lmmono10-regular.otf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.04}
+
+% ==========================================
+% EDIT THESE FIELDS FOR EACH ASSIGNMENT
+% ==========================================
+\newcommand{\Institute}{دانشگاه شهید بهشتی}
+\newcommand{\CourseName}{محاسبات کوانتومی}
+\newcommand{\AssignmentNo}{پنجم}
+\newcommand{\AssignmentTopic}{تمرین‌های ارائهٔ پنجم}
+% Fill in these two fields before submission.
+\newcommand{\StudentName}{\rule{0pt}{15pt}عرفان عابدی}
+\newcommand{\StudentID}{\rule{0pt}{15pt}۴۰۵۴۴۳۱۰۷}
+\hypersetup{pdftitle={پاسخ تمرین‌های ارائهٔ پنجم محاسبات کوانتومی}}
+
+
+
+% --- RTL page headers and footers ---
+% A native XePersian page style avoids fancyhdr/bidi version conflicts.
+\makeatletter
+\def\ps@homeworkrtl{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{\parbox{\textwidth}{\small\color{textmuted}%
+    \noindent\CourseName{}\hfill پاسخ تمرین‌های ارائهٔ \AssignmentNo\par
+    \vskip 1pt{\color{slateborder}\hrule height 0.4pt}}}%
+  \def\@oddfoot{\parbox{\textwidth}{%
+    {\color{slateborder}\hrule height 0.4pt}\vskip 1pt
+        \small\color{textmuted}\center{} صفحه \thepage{} از \pageref{LastPage}\par}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{homeworkrtl}
+
+% --- Custom Box Styles ---
+
+\tcbset{
+    headerbanner/.style={
+        enhanced,
+        colback=navyprimary,
+        colframe=navyprimary,
+        arc=4pt,
+        outer arc=4pt,
+        top=10pt, bottom=10pt, left=14pt, right=14pt,
+        boxrule=0pt
+    },
+    metaframe/.style={
+        enhanced,
+        colback=bgsoft,
+        colframe=slateborder,
+        arc=4pt,
+        outer arc=4pt,
+        boxrule=0.7pt,
+        top=6pt, bottom=6pt, left=10pt, right=10pt
+    },
+    problembox/.style={
+        enhanced,
+        colback=bgsoft,
+        colframe=navysub,
+        colbacktitle=navysub,
+        coltitle=white,
+        halign title=justify,
+        breakable,
+        fonttitle=\bfseries,
+        arc=3pt,
+        outer arc=3pt,
+        boxrule=0.7pt,
+        rightrule=4pt,
+        top=6pt, bottom=6pt, left=10pt, right=10pt,
+        toptitle=4pt, bottomtitle=4pt
+    },
+    solutionbox/.style={
+        enhanced,
+        colback=white,
+        colframe=tealaccent,
+        colbacktitle=cyanlight!40!white,
+        halign title=justify,
+        breakable,
+        arc=3pt,
+        outer arc=3pt,
+        boxrule=0.5pt,
+        rightrule=3.5pt,
+        top=6pt, bottom=6pt, left=10pt, right=10pt,
+        toptitle=4pt, bottomtitle=4pt,
+        fonttitle=\bfseries\small,
+        coltitle=tealaccent
+    },
+    infobox/.style={
+        enhanced,
+        colback=cyanlight!40!white,
+        colframe=tealaccent!60!black,
+        arc=3pt,
+        outer arc=3pt,
+        boxrule=0.5pt,
+        top=5pt, bottom=5pt, left=8pt, right=8pt
+    }
+}
+
+% --- Custom Commands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\text{Var}}
+\newcommand{\argmin}{\arg\min}
+
+
+
+% Reusable RTL environments. Arguments: number, title, marks.
+\newtcolorbox{problem}[2]{problembox,
+    title={\faLayerGroup\enspace سوال #1: #2}}
+\newtcolorbox{solution}[2]{solutionbox,
+    title={\faCheckCircle\enspace پاسخ #1: #2}}
+\newcommand{\pointvalue}[1]{\textbf{(#1 نمره)}}
+% Use natural RTL list indentation. XePersian's default numbering is Persian.
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+% LTR source code: wrap lstlisting in the latin environment.
+\lstset{basicstyle=\ttfamily\small,language=Python,
+    backgroundcolor=\color{bgsoft},keywordstyle=\color{tealaccent}\bfseries,
+    commentstyle=\color{textmuted},frame=single,rulecolor=\color{slateborder},
+    breaklines=true,showstringspaces=false,columns=fullflexible}
+
+
+% A reusable diagram style: diagrams are LTR, while captions and prose are RTL.
+\tikzset{host/.style={draw=navysub,fill=cardbg,rounded corners=3pt,minimum width=29mm,minimum height=8mm,align=center,font=\small},
+ msg/.style={-{Stealth[length=2.2mm]},thick,draw=tealaccent},
+ axisline/.style={-{Stealth[length=2mm]},draw=navysub,thick},
+ lab/.style={font=\footnotesize,text=navyprimary,fill=white,inner sep=2pt}}
+\newcommand{\diagramcaption}[1]{\par{\centering\small\color{textmuted}#1\par}\smallskip}
+\newcommand{\parttitle}[1]{\par\smallskip\textbf{\color{tealaccent}#1}\par}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\begin{tcolorbox}[headerbanner]
+\color{white}
+\begin{minipage}[c]{0.68\linewidth}
+    {\scriptsize\color{cyanlight}\bfseries \Institute}\par
+    {\LARGE\bfseries \CourseName}\par\par
+    {\large\color{cyanlight}تمرین‌های ارائهٔ \AssignmentNo{}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.28\linewidth}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=tealaccent,arc=3pt,boxrule=1pt,top=4pt,bottom=4pt,left=4pt,right=4pt]
+        \centering\color{navyprimary}
+        {\scriptsize\bfseries\color{textmuted} \faUser\enspace نام دانشجو}\par
+        {\large\bfseries\StudentName}\par
+        {\color{slateborder}\rule{0.8\linewidth}{0.4pt}}\par
+        {\scriptsize\bfseries\color{textmuted} \faGraduationCap\enspace شماره دانشجویی}\par
+        {\small\bfseries\StudentID}
+    \end{tcolorbox}
+\end{minipage}
+\end{tcolorbox}
+
+
+\input{problems/P1.tex}
+
+\Needspace{6\baselineskip}
+\input{problems/P2.tex}
+\end{document}

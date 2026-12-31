@@ -1,0 +1,25 @@
+\begin{problem}{۳}{کپی بیت با CNOT}
+{\small\color{textmuted} ارائهٔ ششم، اسلاید ۴۰}\par
+نشان دهید چگونه در یک مدار برگشت‌پذیر، با افزودن خط کمکی صفر و استفاده از \lr{CNOT}، بیت \(A\) را کپی می‌کنیم. آیا همین روش یک کیوبیت دلخواه را نیز کپی می‌کند؟
+\end{problem}
+
+\begin{solution}{۳}{}
+\begin{latin}\centering\includegraphics[width=0.51\linewidth]{copy.pdf}\par\end{latin}
+\diagramcaption{کپی یک بیت پایهٔ محاسباتی روی خط کمکی صفر.}
+
+عمل گیت \lr{CNOT} روی ورودی‌های پایه برابر \((A,B)\mapsto(A,A\oplus B)\) است. با \(B=0\) خواهیم داشت:
+
+\[\lvert A\rangle\lvert0\rangle\mapsto\lvert A\rangle\lvert A\rangle.\]
+
+پس \(\lvert00\rangle\mapsto\lvert00\rangle\) و \(\lvert10\rangle\mapsto\lvert11\rangle\). هزینهٔ مدار یک است و چون خود \lr{CNOT} معکوس خود است، عملیات برگشت‌پذیر است.
+
+برای یک کیوبیت دلخواه \(\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle\)، خطی بودن عملگر نتیجه می‌دهد:
+
+\[CNOT(\lvert\psi\rangle\lvert0\rangle)=\alpha\lvert00\rangle+\beta\lvert11\rangle.\]
+
+اما دو نسخهٔ مستقل از همان حالت باید برابر باشند با
+
+\[\lvert\psi\rangle\otimes\lvert\psi\rangle=\alpha^2\lvert00\rangle+\alpha\beta\lvert01\rangle+\alpha\beta\lvert10\rangle+\beta^2\lvert11\rangle.\]
+
+این دو حالت عموماً یکسان نیستند. پس روش فوق بیت‌های پایهٔ محاسباتی را کپی می‌کند، اما یک حالت کوانتومی ناشناختهٔ دلخواه را نمی‌توان به‌طور کامل کپی کرد؛ مطابق قضیهٔ \lr{No-Cloning}.
+\end{solution}

@@ -1,0 +1,52 @@
+\begin{problem}{۱}{جمع‌کننده و تفریق‌کنندهٔ کامل}
+{\small\color{textmuted} ارائهٔ پنجم، اسلاید ۶۰}\par
+جدول درستی \lr{Full Adder} و \lr{Full Subtractor} را بنویسید.
+\end{problem}
+
+\begin{solution}{۱}{}
+\textbf{الف) جمع‌کنندهٔ کامل}
+
+سه ورودی \(A\)، \(B\) و رقم نقلی ورودی \(C_{in}\) داریم. خروجی‌ها شامل بیت مجموع \(S\) و رقم نقلی خروجی \(C_{out}\) هستند. رابطهٔ حسابی مدار \(A+B+C_{in}=2C_{out}+S\) است. بنابراین \(S\) برابر فرد یا زوج بودن تعداد یک‌ها است و \(C_{out}\) زمانی یک می‌شود که حداقل دو ورودی برابر یک باشند.
+
+\[S=A\oplus B\oplus C_{in},\qquad C_{out}=AB\lor AC_{in}\lor BC_{in}.\]
+
+\begin{latin}
+\centering\small
+\begin{tabular}{ccccc}
+\toprule
+A & B & $C_{in}$ & S & $C_{out}$ \\ \midrule
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+1 & 1 & 0 & 0 & 1 \\
+1 & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\par\end{latin}
+
+\textbf{ب) تفریق‌کنندهٔ کامل}
+
+سه ورودی \(A\) (عدد کم‌شونده)، \(B\) (عدد کم‌کننده) و قرض ورودی \(B_{in}\) را در نظر می‌گیریم. خروجی \(D\) بیت تفاضل و \(B_{out}\) قرض خروجی است. رابطهٔ حسابی \(A-B-B_{in}=D-2B_{out}\) برقرار است. اگر \(A<B+B_{in}\) باشد، باید از مرتبهٔ بالاتر قرض بگیریم.
+
+\[D=A\oplus B\oplus B_{in},\qquad B_{out}=\overline A B\lor\overline A B_{in}\lor BB_{in}.\]
+
+\begin{latin}
+\centering\small
+\begin{tabular}{ccccc}
+\toprule
+A & B & $B_{in}$ & D & $B_{out}$ \\ \midrule
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 & 1 \\
+0 & 1 & 0 & 1 & 1 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 & 0 \\
+1 & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\par\end{latin}
+\end{solution}

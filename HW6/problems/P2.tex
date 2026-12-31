@@ -1,0 +1,32 @@
+\begin{problem}{۲}{نیم‌جمع‌کنندهٔ برگشت‌پذیر}
+{\small\color{textmuted} ارائهٔ ششم، اسلاید ۴۰}\par
+یک نیم‌جمع‌کننده با چهار گیت پایه (گیت \lr{Peres}) طراحی کنید، به‌طوری که \(Sum=A\oplus B\) و \(C_{out}=AB\) باشد.
+\end{problem}
+
+\begin{solution}{۲}{}
+از گیت \lr{Peres} با نگاشت \((A,B,C)\mapsto(A,A\oplus B,AB\oplus C)\) استفاده می‌کنیم و ورودی کمکی را \(C=0\) قرار می‌دهیم.
+
+\begin{latin}\centering\includegraphics[width=0.81\linewidth]{half-adder.pdf}\par\end{latin}
+\diagramcaption{پیاده‌سازی نیم‌جمع‌کننده با دو گیت کنترل‌شدهٔ V، یک CNOT و یک V معکوس کنترل‌شده.}
+
+دو گیت اول به‌میزان \(A+B\) روی کیوبیت کمکی \(V\) اعمال می‌کنند. پس از \lr{CNOT}، مقدار خط دوم برابر \(A\oplus B\) است و گیت آخر \(V^\dagger\) به همین مقدار کنترل می‌شود. بنابراین توان خالص \(V\) برابر است با
+
+\[A+B-(A\oplus B)=2AB.\]
+
+چون \(V^2=X\)، خط کمکی فقط هنگامی معکوس می‌شود که \(A=B=1\). حاصل، \((A, A\oplus B, AB)\) است و هزینهٔ کوانتومی برابر \(4\) خواهد بود.
+
+\begin{latin}
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+A & B & Sum & $C_{out}$ \\ \midrule
+0 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\par\end{latin}
+
+خروجی اول \(A\) به‌عنوان خروجی اضافی حفظ می‌شود تا نگاشت سه‌خطی برگشت‌پذیر باشد.
+\end{solution}
